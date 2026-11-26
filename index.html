@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#9a6262"><link rel="apple-touch-icon" href="icon-192.png"><title>SK Beauty Maestro – Rendez-vous</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#9a6262;--or:#b08a4e;--ink:#3b2b2b;--card:rgba(255,255,255,.84);--ov:rgba(255,255,255,0);--line:#e8cfcb;--bg:#fbe9e7;--soft:#fdf3f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f6e8e5;--card:rgba(44,29,31,.88);--ov:rgba(28,17,19,.82);--line:#5c4244;--bg:#2a1c1e;--soft:#3a2729;--rose:#d9a5a5;--or:#d4b074}}
+:root[data-theme="dark"]{--ink:#f6e8e5;--card:rgba(44,29,31,.88);--ov:rgba(28,17,19,.82);--line:#5c4244;--bg:#2a1c1e;--soft:#3a2729;--rose:#d9a5a5;--or:#d4b074}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:400 16px/1.55 Jost,system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--ov),var(--ov)),url(fond.jpg) center/cover fixed,var(--bg)}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;margin-bottom:14px}header img{width:min(240px,62%);height:auto}
+h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0 0 8px;color:var(--rose)}h2{font-size:30px}h3{font-size:22px}
+nav{display:flex;gap:8px;margin-bottom:14px}nav button{flex:1;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:500 15px Jost,sans-serif;cursor:pointer}nav button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;backdrop-filter:blur(6px)}
+label{display:block;font-size:14px;margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--soft)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:6px}
+.slots button{padding:10px 0;border:1px solid var(--or);border-radius:12px;background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}.slots button.on{background:var(--or);color:#fff}
+.go{width:100%;margin-top:18px;padding:14px;border:0;border-radius:999px;background:var(--rose);color:#fff;font:500 16px Jost,sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.msg{margin-top:12px;font-size:15px}.ok{color:#4f7a53}.ko{color:#b04848}.muted{opacity:.75;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row a,.row button{color:var(--rose);font:500 14px Jost,sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.cal{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--soft)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ch strong{text-transform:capitalize;font:600 21px "Cormorant Garamond",Georgia,serif;color:var(--rose)}
+.ch button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}.ch button:disabled{opacity:.3;cursor:default}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cg span{font-size:13px;opacity:.7;padding:4px 0}
+.cg button{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}.cg button:disabled{opacity:.28;cursor:default}.cg button.on{background:var(--rose);color:#fff}.cg button:not(:disabled):not(.on):hover{background:var(--line)}
+footer{text-align:center;font-size:14px}footer img{width:130px;height:auto;border-radius:12px;margin-top:8px}
+</style></head><body><main>
+<header><img src="logo.png" alt="SK Beauty Maestro"></header>
+<nav><button class="on" data-t="book">Prendre rendez-vous</button><button id="adm" data-t="admin">Espace Mélanie</button></nav>
+<section id="book"><div class="card"><h2>Votre rendez-vous</h2>
+<label for="sv">Prestation souhaitée</label><select id="sv"></select>
+<label>Jour</label><div class="cal" id="cal"></div><input type="hidden" id="dt">
+<label>Horaire</label><div class="slots" id="sl"></div>
+<label for="nom">Nom</label><input id="nom" autocomplete="family-name"><label for="pre">Prénom</label><input id="pre" autocomplete="given-name"><label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="numeric" maxlength="14" placeholder="06.12.34.56.78" autocomplete="tel">
+<button class="go" id="go">Réserver ce créneau</button><div class="msg" id="msg" role="status"></div></div></section>
+<section id="admin" hidden><div class="card" id="pinbox"><h3>Espace Mélanie</h3><label for="pin">Code d’accès</label><input id="pin" type="password" autocomplete="current-password"><button class="go" id="pgo">Entrer</button><div class="msg ko" id="pmsg" role="status"></div></div><div class="card" id="all" hidden></div></section>
+<footer class="card"><strong>SK Beauty Maestro</strong> · Mélanie Crozat<br>36 Rue Bellevue, Résidence Chantoizet, 42120 Perreux<br><a style="color:var(--rose)" href="tel:0750942180">07 50 94 21 80</a><br><img src="qr.jpg" alt="QR code Instagram @skbeautymaestro"></footer>
+</main><script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0"),hm=m=>pad(m/60|0)+" h "+pad(m%60);
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fr=(s,o)=>new Date(s+"T12:00").toLocaleDateString("fr-FR",o||{weekday:"long",day:"numeric",month:"long"});
+const CAT=[["Ongles",90,[["Pose gel (gainage)",45],["Rallongement popits S/M",45],["Rallongement popits L/XL",50],["Rallongement XXL gel ou popits",60],["Pose Gel X S/M",40],["Pose Gel X L/XL",45],["Pose demi-capsule",45],["Remplissage 3 semaines",30],["Remplissage 4 semaines S/M",38],["Remplissage 4 semaines L/XL",43],["Remplissage 4 semaines XXL",53],["Remplissage 5 semaines",45],["Redressement",45],["Dépose + remise en beauté",25]]],
+["Semi-permanent",90,[["Semi-permanent mains, 1re pose",25],["Dépose + semi-permanent mains",30],["Semi-permanent renforcé mains",35],["Semi-permanent pieds",28],["Dépose semi-permanent pieds",10]]],
+["Soins",60,[["Soin complet (1 h 15)",60,75],["Soin détente (45 min)",40,45],["Soin exfoliant (30 min)",30,30],["Soin rééquilibrant (30 min)",30,30],["Soin des mains",20,30]]],
+["Maquillage",60,[["Maquillage jour",40],["Maquillage soir",60],["Maquillage mariée + 1 essai",120,120],["Maquillage enfant",15,30]]],
+["Cils et sourcils",30,[["Cils",20],["Sourcils",20],["Cils + sourcils",35],["Reconstruction sourcils",13],["Pose de cils",0,150]]],
+["Épilation",30,[["Sourcils",10],["Lèvre",7],["Visage",20],["Aisselles",12],["1/2 jambes",20],["Jambes entières",35,45],["Maillot classique",15],["Maillot échancré",20],["Maillot intégral",30,45],["Torse homme",40,45],["Aisselles homme",15]]]];
+const ITEMS=[];CAT.forEach(([g,d,l])=>{const og=document.createElement("optgroup");og.label=g;l.forEach(([n,p,x])=>{const o=document.createElement("option");o.value=ITEMS.length;ITEMS.push({n,d:x||d});o.textContent=n+(p?" · "+p+" €":"");og.appendChild(o)});$("#sv").appendChild(og)});
+const API="https://script.google.com/macros/s/AKfycbxsBO_S-UZqRlGeTGCaJyb8YmI7mmc7KNoaITHUZB5eOIfBMHu7vVCixgYyMSZt9kAd/exec";
+const api=o=>fetch(API,{method:"POST",body:JSON.stringify(o)}).then(r=>r.json());
+let slots=[],rdv=[],sel=null,pin="";
+const msg=(t,c)=>{$("#msg").textContent=t;$("#msg").className="msg "+(c||"")};
+// jours : lundi–samedi, 4 semaines
+const dt=$("#dt"),now=new Date(),t0=iso(now),maxD=new Date(now);maxD.setMonth(maxD.getMonth()+3);const tMax=iso(maxD);
+let vm=new Date(now.getFullYear(),now.getMonth(),1);
+const open=s=>s>=t0&&s<=tMax&&new Date(s+"T12:00").getDay()!==0;
+for(let i=0;i<10;i++){const d=new Date(now);d.setDate(now.getDate()+i);if(open(iso(d))){dt.value=iso(d);break}}
+function cal(){const box=$("#cal");box.textContent="";
+ const first=new Date(vm.getFullYear(),vm.getMonth(),1),last=new Date(vm.getFullYear(),vm.getMonth()+1,0);
+ const head=document.createElement("div"),pv=document.createElement("button"),nx=document.createElement("button"),tt=document.createElement("strong");head.className="ch";
+ pv.type=nx.type="button";pv.textContent="‹";nx.textContent="›";pv.setAttribute("aria-label","Mois précédent");nx.setAttribute("aria-label","Mois suivant");
+ tt.textContent=vm.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ pv.disabled=first.getFullYear()===now.getFullYear()&&first.getMonth()===now.getMonth();nx.disabled=iso(last)>=tMax;
+ pv.onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()-1,1);cal()};nx.onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);cal()};
+ head.append(pv,tt,nx);box.appendChild(head);
+ const g=document.createElement("div");g.className="cg";
+ ["lun","mar","mer","jeu","ven","sam","dim"].forEach(n=>{const w=document.createElement("span");w.textContent=n;g.appendChild(w)});
+ for(let i=0;i<(first.getDay()+6)%7;i++)g.appendChild(document.createElement("i"));
+ for(let n=1;n<=last.getDate();n++){const s=iso(new Date(vm.getFullYear(),vm.getMonth(),n)),b=document.createElement("button");
+  b.type="button";b.textContent=n;b.disabled=!open(s);b.setAttribute("aria-label",fr(s));if(s===dt.value)b.className="on";
+  b.onclick=()=>{dt.value=s;sel=null;cal();render()};g.appendChild(b)}
+ box.appendChild(g)}
+cal();
+function render(){
+ const day=dt.value,dur=ITEMS[$("#sv").value].d,w=new Date(day+"T12:00").getDay()===6?[[540,720]]:[[540,720],[870,1140]],box=$("#sl");box.textContent="";
+ const busy=slots.filter(s=>s.date===day),nm=now.getHours()*60+now.getMinutes();let n=0;
+ w.forEach(([a,b])=>{for(let s=a;s+dur<=b;s+=30){
+  if(day===iso(now)&&s<=nm)continue;if(busy.some(x=>x.start<s+dur&&s<x.end))continue;
+  const bt=document.createElement("button");bt.textContent=hm(s);bt.className=sel&&sel.date===day&&sel.start===s?"on":"";
+  bt.onclick=()=>{sel={date:day,start:s};render()};box.appendChild(bt);n++}});
+ if(!n)box.textContent="Aucun créneau libre ce jour-là.";
+ if(sel&&sel.date!==day)sel=null}
+$("#sv").onchange=render;
+$("#tel").oninput=e=>{let d=e.target.value.replace(/\D/g,"");if(d.startsWith("33")&&d.length>10)d="0"+d.slice(2);d=d.slice(0,10);e.target.value=d.replace(/(\d{2})(?=\d)/g,"$1.")};
+$("#go").onclick=async()=>{
+ const nom=$("#nom").value.trim(),pre=$("#pre").value.trim(),tel=$("#tel").value.trim(),it=ITEMS[$("#sv").value];
+ if(!sel)return msg("Choisissez un horaire.","ko");
+ if(!nom||!pre||!/^\d{2}(\.\d{2}){4}$/.test(tel))return msg("Renseignez nom, prénom et un numéro de téléphone à 10 chiffres.","ko");
+ $("#go").disabled=true;msg("Réservation en cours…");
+ try{const r=await api({a:"book",date:sel.date,start:sel.start,end:sel.start+it.d,nom,prenom:pre,tel,sv:it.n});
+  if(r.ok){msg("C’est réservé : "+fr(sel.date)+" à "+hm(sel.start)+". À bientôt !","ok");sel=null;["#nom","#pre","#tel"].forEach(s=>$(s).value="")}
+  else msg(r.error==="taken"?"Ce créneau vient d’être pris. Choisissez-en un autre.":"La réservation a échoué. Appelez le 07 50 94 21 80.","ko")}
+ catch(e){msg("Connexion impossible. Réessayez ou appelez le 07 50 94 21 80.","ko")}
+ $("#go").disabled=false;load()};
+async function load(){try{const r=await api({a:"slots"});slots=r.slots||[];render()}catch(e){}}
+async function loadAdmin(){try{const r=await api({a:"list",pin});if(r.error){$("#pmsg").textContent="Code incorrect.";return}
+ rdv=r.rdv;$("#pinbox").hidden=true;$("#all").hidden=false;adminView()}catch(e){$("#pmsg").textContent="Connexion impossible."}}
+$("#pgo").onclick=()=>{pin=$("#pin").value;loadAdmin()};
+function adminView(){const box=$("#all");box.textContent="";const h=document.createElement("h3");h.textContent="Rendez-vous à venir";box.appendChild(h);
+ const list=rdv.filter(r=>r.date>=iso(now)).sort((a,b)=>(a.date+pad(a.start)).localeCompare(b.date+pad(b.start)));
+ if(!list.length){const p=document.createElement("p");p.textContent="Aucun rendez-vous à venir.";box.appendChild(p)}
+ list.forEach(r=>{const d=document.createElement("div");d.className="row";const s=document.createElement("span"),c=document.createElement("a"),b=document.createElement("button");
+  s.textContent=fr(r.date,{weekday:"short",day:"numeric",month:"short"})+" · "+hm(r.start)+" · "+r.prenom+" "+r.nom+" · "+r.sv;
+  c.textContent=r.tel;c.href="tel:"+r.tel.replace(/[^\d+]/g,"");b.textContent="Annuler";
+  b.onclick=async()=>{if(confirm("Annuler le rendez-vous de "+r.prenom+" "+r.nom+" ?")){await api({a:"cancel",pin,id:r.id});loadAdmin();load()}};
+  d.append(s,c,b);box.appendChild(d)});
+ const p=document.createElement("p");p.className="muted";p.textContent="Pour ajouter un rendez-vous à la main, utilisez l’onglet « Prendre rendez-vous ».";box.appendChild(p)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));$("#book").hidden=b.dataset.t!=="book";$("#admin").hidden=b.dataset.t!=="admin"});
+render();load();setInterval(load,60000);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
