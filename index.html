@@ -59,7 +59,7 @@ const CAT=[["Ongles",90,[["Pose gel (gainage)",45],["Rallongement popits S/M",45
 ["Semi-permanent",90,[["Semi-permanent mains, 1re pose",25],["Dépose + semi-permanent mains",30],["Semi-permanent renforcé mains",35],["Semi-permanent pieds",28],["Dépose semi-permanent pieds",10]]],
 ["Soins",60,[["Soin complet (1 h 15)",60,75],["Soin détente (45 min)",40,45],["Soin exfoliant (30 min)",30,30],["Soin rééquilibrant (30 min)",30,30],["Soin des mains",20,30]]],
 ["Maquillage",60,[["Maquillage jour",40],["Maquillage soir",60],["Maquillage mariée + 1 essai",120,120],["Maquillage enfant",15,30]]],
-["Cils et sourcils",30,[["Cils",20],["Sourcils",20],["Cils + sourcils",35],["Reconstruction sourcils",13],["Pose de cils",0,150]]],
+["Cils et sourcils",30,[["Cils",20,120],["Sourcils",20],["Cils + sourcils",35,120],["Reconstruction sourcils",13],["Pose de cils",0,120]]],
 ["Épilation",30,[["Sourcils",10],["Lèvre",7],["Visage",20],["Aisselles",12],["1/2 jambes",20],["Jambes entières",35,45],["Maillot classique",15],["Maillot échancré",20],["Maillot intégral",30,45],["Torse homme",40,45],["Aisselles homme",15]]]];
 const ITEMS=[];CAT.forEach(([g,d,l])=>{const og=document.createElement("optgroup");og.label=g;l.forEach(([n,p,x])=>{const o=document.createElement("option");o.value=ITEMS.length;ITEMS.push({n,d:Math.max(x||d,90)});o.textContent=n+(p?" · "+p+" €":"");og.appendChild(o)});$("#sv").appendChild(og)});
 const API="https://script.google.com/macros/s/AKfycbxsBO_S-UZqRlGeTGCaJyb8YmI7mmc7KNoaITHUZB5eOIfBMHu7vVCixgYyMSZt9kAd/exec";
@@ -90,12 +90,17 @@ function cal(){const box=$("#cal");box.textContent="";
  box.appendChild(g)}
 cal();
 function render(){
- const day=dt.value,dur=ITEMS[$("#sv").value].d,SL=new Date(day+"T12:00").getDay()===6?SLOTS.slice(0,2):SLOTS,box=$("#sl");box.textContent="";
- const busy=slots.filter(s=>s.date===day),nm=now.getHours()*60+now.getMinutes();let n=0;
- SL.forEach(([s,lim])=>{if(s+dur>lim)return;{
-  if(day===iso(now)&&s<=nm)return;if(busy.some(x=>x.start<s+dur&&s<x.end))return;
-  const bt=document.createElement("button");bt.textContent=hm(s);bt.className=sel&&sel.date===day&&sel.start===s?"on":"";
-  bt.onclick=()=>{sel={date:day,start:s};render()};box.appendChild(bt);n++}});
+ const day=dt.value,dur=ITEMS[$("#sv").value].d,box=$("#sl");box.textContent="";
+ const sat=new Date(day+"T12:00").getDay()===6,W=sat?[[540,720]]:[[540,720],[870,1140]];
+ const busy=slots.filter(s=>s.date===day).sort((a,b)=>a.start-b.start),nm=now.getHours()*60+now.getMinutes();let n=0;
+ W.forEach(([a,b])=>{let c=a;
+  while(c+dur<=b){
+   const hit=busy.find(x=>x.start<c+dur&&c<x.end);
+   if(hit){c=Math.max(c,hit.end);continue}
+   if(!(day===iso(now)&&c<=nm)){
+    const s=c,bt=document.createElement("button");bt.textContent=hm(s);bt.className=sel&&sel.date===day&&sel.start===s?"on":"";
+    bt.onclick=()=>{sel={date:day,start:s};render()};box.appendChild(bt);n++}
+   c+=Math.max(dur,90)}});
  if(!n)box.textContent="Aucun créneau libre ce jour-là.";
  if(sel&&sel.date!==day)sel=null}
 $("#sv").onchange=render;
