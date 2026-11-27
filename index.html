@@ -25,6 +25,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .ch button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}.ch button:disabled{opacity:.3;cursor:default}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cg span{font-size:13px;opacity:.7;padding:4px 0}
 .cg button{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}.cg button:disabled{opacity:.28;cursor:default}.cg button.on{background:var(--rose);color:#fff}.cg button:not(:disabled):not(.on):hover{background:var(--line)}
+.rv{padding:14px 0;border-top:1px solid var(--line)}.rv strong{display:block;font-size:17px;text-transform:capitalize}.rv .muted{margin-top:2px}
+.ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.ac a,.ac button{color:var(--rose);font:500 14px Jost,sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.day{font:600 20px "Cormorant Garamond",Georgia,serif;color:var(--rose);margin:16px 0 4px;text-transform:capitalize}
+.rv{padding:10px 0;border-top:1px solid var(--line)}.rv .rt{font-weight:500;font-size:17px}.ra{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ra a,.ra button{color:var(--rose);font:500 14px Jost,sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{text-align:center;font-size:14px}footer img{width:130px;height:auto;border-radius:12px;margin-top:8px}
 </style></head><body><main>
 <header><img src="logo.png" alt="SK Beauty Maestro"></header>
@@ -35,7 +41,15 @@ footer{text-align:center;font-size:14px}footer img{width:130px;height:auto;borde
 <label>Horaire</label><div class="slots" id="sl"></div>
 <label for="nom">Nom</label><input id="nom" autocomplete="family-name"><label for="pre">Prénom</label><input id="pre" autocomplete="given-name"><label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="numeric" maxlength="14" placeholder="06.12.34.56.78" autocomplete="tel">
 <button class="go" id="go">Réserver ce créneau</button><div class="msg" id="msg" role="status"></div></div></section>
-<section id="admin" hidden><div class="card" id="pinbox"><h3>Espace Mélanie</h3><label for="pin">Code d’accès</label><input id="pin" type="password" autocomplete="current-password"><button class="go" id="pgo">Entrer</button><div class="msg ko" id="pmsg" role="status"></div></div><div class="card" id="all" hidden></div></section>
+<section id="admin" hidden><div class="card" id="pinbox"><h3>Espace Mélanie</h3><label for="pin">Code d’accès</label><input id="pin" type="password" autocomplete="current-password"><button class="go" id="pgo">Entrer</button><div class="msg ko" id="pmsg" role="status"></div></div>
+<div id="panel" hidden><div class="card" id="all"></div>
+<div class="card"><h3>Ajouter ou bloquer</h3>
+<label for="at">Que voulez-vous faire ?</label><select id="at"><option value="rdv">Ajouter un rendez-vous (horaires libres)</option><option value="blk">Bloquer du temps (indisponible)</option></select>
+<label for="ad">Jour</label><input id="ad" type="date">
+<div class="two"><div><label for="ah">De</label><input id="ah" type="time" value="09:00"></div><div><label for="af">À</label><input id="af" type="time" value="10:30"></div></div>
+<div id="afr"><label for="asv">Prestation</label><select id="asv"></select><label for="anom">Nom</label><input id="anom"><label for="apre">Prénom</label><input id="apre"><label for="atel">Téléphone</label><input id="atel" type="tel" inputmode="numeric" maxlength="14" placeholder="06.12.34.56.78"></div>
+<div id="amo" hidden><label for="amot">Motif (visible par vous seule)</label><input id="amot" placeholder="Déplacement, congés…"></div>
+<button class="go" id="ago">Enregistrer</button><div class="msg" id="amsg" role="status"></div></div></div></section>
 <footer class="card"><strong>SK Beauty Maestro</strong> · Mélanie Crozat<br>36 Rue Bellevue, Résidence Chantoizet, 42120 Perreux<br><a style="color:var(--rose)" href="tel:0750942180">07 50 94 21 80</a><br><img src="qr.jpg" alt="QR code Instagram @skbeautymaestro"></footer>
 </main><script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0"),hm=m=>pad(m/60|0)+" h "+pad(m%60);
@@ -47,7 +61,7 @@ const CAT=[["Ongles",90,[["Pose gel (gainage)",45],["Rallongement popits S/M",45
 ["Maquillage",60,[["Maquillage jour",40],["Maquillage soir",60],["Maquillage mariée + 1 essai",120,120],["Maquillage enfant",15,30]]],
 ["Cils et sourcils",30,[["Cils",20],["Sourcils",20],["Cils + sourcils",35],["Reconstruction sourcils",13],["Pose de cils",0,150]]],
 ["Épilation",30,[["Sourcils",10],["Lèvre",7],["Visage",20],["Aisselles",12],["1/2 jambes",20],["Jambes entières",35,45],["Maillot classique",15],["Maillot échancré",20],["Maillot intégral",30,45],["Torse homme",40,45],["Aisselles homme",15]]]];
-const ITEMS=[];CAT.forEach(([g,d,l])=>{const og=document.createElement("optgroup");og.label=g;l.forEach(([n,p,x])=>{const o=document.createElement("option");o.value=ITEMS.length;ITEMS.push({n,d:x||d});o.textContent=n+(p?" · "+p+" €":"");og.appendChild(o)});$("#sv").appendChild(og)});
+const ITEMS=[];CAT.forEach(([g,d,l])=>{const og=document.createElement("optgroup");og.label=g;l.forEach(([n,p,x])=>{const o=document.createElement("option");o.value=ITEMS.length;ITEMS.push({n,d:Math.max(x||d,90)});o.textContent=n+(p?" · "+p+" €":"");og.appendChild(o)});$("#sv").appendChild(og)});
 const API="https://script.google.com/macros/s/AKfycbxsBO_S-UZqRlGeTGCaJyb8YmI7mmc7KNoaITHUZB5eOIfBMHu7vVCixgYyMSZt9kAd/exec";
 const api=o=>fetch(API,{method:"POST",body:JSON.stringify(o)}).then(r=>r.json());
 let slots=[],rdv=[],sel=null,pin="";
@@ -55,7 +69,9 @@ const msg=(t,c)=>{$("#msg").textContent=t;$("#msg").className="msg "+(c||"")};
 // jours : lundi–samedi, 4 semaines
 const dt=$("#dt"),now=new Date(),t0=iso(now),maxD=new Date(now);maxD.setMonth(maxD.getMonth()+3);const tMax=iso(maxD);
 let vm=new Date(now.getFullYear(),now.getMonth(),1);
-const open=s=>s>=t0&&s<=tMax&&new Date(s+"T12:00").getDay()!==0;
+const SLOTS=[[540,750],[630,750],[870,1170],[990,1170],[1080,1170]],FER={};
+function holi(y){if(FER[y])return FER[y];const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1,s=new Set(["01-01","05-01","05-08","07-14","08-15","11-01","11-11","12-25"].map(x=>y+"-"+x));[1,39,50].forEach(n=>s.add(iso(new Date(y,mo-1,da+n))));return FER[y]=s}
+const open=s=>s>=t0&&s<=tMax&&new Date(s+"T12:00").getDay()!==0&&!holi(+s.slice(0,4)).has(s);
 for(let i=0;i<10;i++){const d=new Date(now);d.setDate(now.getDate()+i);if(open(iso(d))){dt.value=iso(d);break}}
 function cal(){const box=$("#cal");box.textContent="";
  const first=new Date(vm.getFullYear(),vm.getMonth(),1),last=new Date(vm.getFullYear(),vm.getMonth()+1,0);
@@ -74,10 +90,10 @@ function cal(){const box=$("#cal");box.textContent="";
  box.appendChild(g)}
 cal();
 function render(){
- const day=dt.value,dur=ITEMS[$("#sv").value].d,w=new Date(day+"T12:00").getDay()===6?[[540,720]]:[[540,720],[870,1140]],box=$("#sl");box.textContent="";
+ const day=dt.value,dur=ITEMS[$("#sv").value].d,SL=new Date(day+"T12:00").getDay()===6?SLOTS.slice(0,2):SLOTS,box=$("#sl");box.textContent="";
  const busy=slots.filter(s=>s.date===day),nm=now.getHours()*60+now.getMinutes();let n=0;
- w.forEach(([a,b])=>{for(let s=a;s+dur<=b;s+=30){
-  if(day===iso(now)&&s<=nm)continue;if(busy.some(x=>x.start<s+dur&&s<x.end))continue;
+ SL.forEach(([s,lim])=>{if(s+dur>lim)return;{
+  if(day===iso(now)&&s<=nm)return;if(busy.some(x=>x.start<s+dur&&s<x.end))return;
   const bt=document.createElement("button");bt.textContent=hm(s);bt.className=sel&&sel.date===day&&sel.start===s?"on":"";
   bt.onclick=()=>{sel={date:day,start:s};render()};box.appendChild(bt);n++}});
  if(!n)box.textContent="Aucun créneau libre ce jour-là.";
@@ -96,17 +112,34 @@ $("#go").onclick=async()=>{
  $("#go").disabled=false;load()};
 async function load(){try{const r=await api({a:"slots"});slots=r.slots||[];render()}catch(e){}}
 async function loadAdmin(){try{const r=await api({a:"list",pin});if(r.error){$("#pmsg").textContent="Code incorrect.";return}
- rdv=r.rdv;$("#pinbox").hidden=true;$("#all").hidden=false;adminView()}catch(e){$("#pmsg").textContent="Connexion impossible."}}
+ rdv=r.rdv;$("#pinbox").hidden=true;$("#panel").hidden=false;adminView()}catch(e){$("#pmsg").textContent="Connexion impossible."}}
 $("#pgo").onclick=()=>{pin=$("#pin").value;loadAdmin()};
 function adminView(){const box=$("#all");box.textContent="";const h=document.createElement("h3");h.textContent="Rendez-vous à venir";box.appendChild(h);
  const list=rdv.filter(r=>r.date>=iso(now)).sort((a,b)=>(a.date+pad(a.start)).localeCompare(b.date+pad(b.start)));
  if(!list.length){const p=document.createElement("p");p.textContent="Aucun rendez-vous à venir.";box.appendChild(p)}
- list.forEach(r=>{const d=document.createElement("div");d.className="row";const s=document.createElement("span"),c=document.createElement("a"),b=document.createElement("button");
-  s.textContent=fr(r.date,{weekday:"short",day:"numeric",month:"short"})+" · "+hm(r.start)+" · "+r.prenom+" "+r.nom+" · "+r.sv;
-  c.textContent=r.tel;c.href="tel:"+r.tel.replace(/[^\d+]/g,"");b.textContent="Annuler";
-  b.onclick=async()=>{if(confirm("Annuler le rendez-vous de "+r.prenom+" "+r.nom+" ?")){await api({a:"cancel",pin,id:r.id});loadAdmin();load()}};
-  d.append(s,c,b);box.appendChild(d)});
- const p=document.createElement("p");p.className="muted";p.textContent="Pour ajouter un rendez-vous à la main, utilisez l’onglet « Prendre rendez-vous ».";box.appendChild(p)}
+ let cur="";
+ list.forEach(r=>{
+  if(r.date!==cur){cur=r.date;const t=document.createElement("div");t.className="day";t.textContent=fr(r.date);box.appendChild(t)}
+  const blk=r.sv==="BLOCAGE",d=document.createElement("div"),t1=document.createElement("div"),t2=document.createElement("div"),t3=document.createElement("div"),ac=document.createElement("div"),b=document.createElement("button");
+  d.className="rv";t1.className="rt";t1.textContent=hm(r.start)+" – "+hm(r.end);t3.className="muted";ac.className="ra";
+  t2.textContent=blk?"Indisponible : "+r.nom:r.prenom+" "+r.nom;t3.textContent=blk?"":r.sv;
+  if(!blk){const c=document.createElement("a");c.textContent=r.tel;c.href="tel:"+r.tel.replace(/[^\d+]/g,"");ac.appendChild(c)}
+  b.textContent=blk?"Débloquer":"Annuler";
+  b.onclick=async()=>{if(confirm(blk?"Débloquer cette période ?":"Annuler le rendez-vous de "+r.prenom+" "+r.nom+" ?")){await api({a:"cancel",pin,id:r.id});loadAdmin();load()}};
+  ac.appendChild(b);d.append(t1,t2);if(!blk)d.appendChild(t3);d.appendChild(ac);box.appendChild(d)})}
+[...$("#sv").children].forEach(o=>$("#asv").appendChild(o.cloneNode(true)));
+$("#atel").oninput=$("#tel").oninput;
+$("#at").onchange=()=>{const b=$("#at").value==="blk";$("#afr").hidden=b;$("#amo").hidden=!b};
+$("#ago").onclick=async()=>{const m=s=>{$("#amsg").textContent=s},tm=v=>{const[a,b]=v.split(":").map(Number);return a*60+b};
+ if(!$("#ad").value||!$("#ah").value||!$("#af").value)return m("Renseignez le jour et les horaires.");
+ const st=tm($("#ah").value),en=tm($("#af").value);if(en<=st)return m("L’heure de fin doit être après celle de début.");
+ const blk=$("#at").value==="blk",o={a:"adminadd",pin,date:$("#ad").value,start:st,end:en};
+ if(blk){o.sv="BLOCAGE";o.nom=$("#amot").value.trim()||"Indisponible"}
+ else{o.nom=$("#anom").value.trim();o.prenom=$("#apre").value.trim();o.tel=$("#atel").value.trim();o.sv=$("#asv").selectedOptions[0].textContent;
+  if(!o.nom||!o.prenom||!/^\d{2}(\.\d{2}){4}$/.test(o.tel))return m("Renseignez nom, prénom et téléphone (10 chiffres).")}
+ try{const r=await api(o);if(r.ok){m("Enregistré.");["#anom","#apre","#atel","#amot"].forEach(s=>$(s).value="");await loadAdmin();load()}
+  else m(r.error==="taken"?"Cette période chevauche un rendez-vous existant : annulez-le d’abord ou changez les horaires.":"L’enregistrement a échoué.")}
+ catch(e){m("Connexion impossible.")}};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));$("#book").hidden=b.dataset.t!=="book";$("#admin").hidden=b.dataset.t!=="admin"});
 render();load();setInterval(load,60000);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
