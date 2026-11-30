@@ -1,36 +1,37 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#9a6262"><link rel="apple-touch-icon" href="icon-192.png"><title>SK Beauty Maestro – Rendez-vous</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--rose:#9a6262;--or:#b08a4e;--ink:#3b2b2b;--card:rgba(255,255,255,.84);--ov:rgba(255,255,255,0);--line:#e8cfcb;--bg:#fbe9e7;--soft:#fdf3f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f6e8e5;--card:rgba(44,29,31,.88);--ov:rgba(28,17,19,.82);--line:#5c4244;--bg:#2a1c1e;--soft:#3a2729;--rose:#d9a5a5;--or:#d4b074}}
 :root[data-theme="dark"]{--ink:#f6e8e5;--card:rgba(44,29,31,.88);--ov:rgba(28,17,19,.82);--line:#5c4244;--bg:#2a1c1e;--soft:#3a2729;--rose:#d9a5a5;--or:#d4b074}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;font:400 16px/1.55 Jost,system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--ov),var(--ov)),url(fond.jpg) center/cover fixed,var(--bg)}
+body{margin:0;font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;color:var(--ink);background:linear-gradient(var(--ov),var(--ov)),url(fond.jpg) center/cover fixed,var(--bg)}
 main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
 header{text-align:center;margin-bottom:14px}header img{width:min(240px,62%);height:auto}
-h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0 0 8px;color:var(--rose)}h2{font-size:30px}h3{font-size:22px}
-nav{display:flex;gap:8px;margin-bottom:14px}nav button{flex:1;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:500 15px Jost,sans-serif;cursor:pointer}nav button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+h2,h3{font-family:Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif;font-weight:600;margin:0 0 8px;color:var(--rose)}h2{font-size:30px}h3{font-size:22px}
+nav{display:flex;gap:8px;margin-bottom:14px}nav button{flex:1;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:500 15px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;cursor:pointer}nav button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;backdrop-filter:blur(6px)}
 label{display:block;font-size:14px;margin:12px 0 4px}
 input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--soft)}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:6px}
-.slots button{padding:10px 0;border:1px solid var(--or);border-radius:12px;background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}.slots button.on{background:var(--or);color:#fff}
-.go{width:100%;margin-top:18px;padding:14px;border:0;border-radius:999px;background:var(--rose);color:#fff;font:500 16px Jost,sans-serif;cursor:pointer}
+.slots button{padding:10px 0;border:1px solid var(--or);border-radius:12px;background:transparent;color:var(--ink);font:500 15px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;cursor:pointer}.slots button.on{background:var(--or);color:#fff}
+.go{width:100%;margin-top:18px;padding:14px;border:0;border-radius:999px;background:var(--rose);color:#fff;font:500 16px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .msg{margin-top:12px;font-size:15px}.ok{color:#4f7a53}.ko{color:#b04848}.muted{opacity:.75;font-size:14px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
-.row a,.row button{color:var(--rose);font:500 14px Jost,sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.row a,.row button{color:var(--rose);font:500 14px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .cal{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--soft)}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ch strong{text-transform:capitalize;font:600 21px "Cormorant Garamond",Georgia,serif;color:var(--rose)}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ch strong{text-transform:capitalize;font:600 21px Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif;color:var(--rose)}
 .ch button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}.ch button:disabled{opacity:.3;cursor:default}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cg span{font-size:13px;opacity:.7;padding:4px 0}
-.cg button{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}.cg button:disabled{opacity:.28;cursor:default}.cg button.on{background:var(--rose);color:#fff}.cg button:not(:disabled):not(.on):hover{background:var(--line)}
+.cg button{aspect-ratio:1;border:0;border-radius:50%;background:transparent;color:var(--ink);font:500 15px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;cursor:pointer}.cg button:disabled{opacity:.28;cursor:default}.cg button.on{background:var(--rose);color:#fff}.cg button:not(:disabled):not(.on):hover{background:var(--line)}
 .rv{padding:14px 0;border-top:1px solid var(--line)}.rv strong{display:block;font-size:17px;text-transform:capitalize}.rv .muted{margin-top:2px}
-.ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.ac a,.ac button{color:var(--rose);font:500 14px Jost,sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
-.day{font:600 20px "Cormorant Garamond",Georgia,serif;color:var(--rose);margin:16px 0 4px;text-transform:capitalize}
+.ac{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.ac a,.ac button{color:var(--rose);font:500 14px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.day{font:600 20px Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif;color:var(--rose);margin:16px 0 4px;text-transform:capitalize}
 .rv{padding:10px 0;border-top:1px solid var(--line)}.rv .rt{font-weight:500;font-size:17px}.ra{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.ra a,.ra button{color:var(--rose);font:500 14px Jost,sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;cursor:pointer}
+.ra a,.ra button{color:var(--rose);font:500 14px system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;cursor:pointer}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details#legal{font-size:14px;line-height:1.5}details#legal summary{cursor:pointer;font-weight:500;color:var(--rose)}
+details#legal h4{font:600 18px Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif;color:var(--rose);margin:14px 0 4px}details#legal p{margin:4px 0}details#legal a{color:var(--rose)}
 footer{text-align:center;font-size:14px}footer img{width:130px;height:auto;border-radius:12px;margin-top:8px}
 </style></head><body><main>
 <header><img src="logo.png" alt="SK Beauty Maestro"></header>
@@ -40,7 +41,8 @@ footer{text-align:center;font-size:14px}footer img{width:130px;height:auto;borde
 <label>Jour</label><div class="cal" id="cal"></div><input type="hidden" id="dt">
 <label>Horaire</label><div class="slots" id="sl"></div>
 <label for="nom">Nom</label><input id="nom" autocomplete="family-name"><label for="pre">Prénom</label><input id="pre" autocomplete="given-name"><label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="numeric" maxlength="14" placeholder="06.12.34.56.78" autocomplete="tel">
-<button class="go" id="go">Réserver ce créneau</button><div class="msg" id="msg" role="status"></div></div></section>
+<button class="go" id="go">Réserver ce créneau</button>
+<p class="muted" style="margin:10px 0 0">Vos coordonnées servent uniquement à gérer votre rendez-vous et sont supprimées après celui-ci. <a href="#legal" id="lg" style="color:var(--rose)">En savoir plus</a></p><div class="msg" id="msg" role="status"></div></div></section>
 <section id="admin" hidden><div class="card" id="pinbox"><h3>Espace Mélanie</h3><label for="pin">Code d’accès</label><input id="pin" type="password" autocomplete="current-password"><button class="go" id="pgo">Entrer</button><div class="msg ko" id="pmsg" role="status"></div></div>
 <div id="panel" hidden><div class="card" id="all"></div>
 <div class="card"><h3>Ajouter ou bloquer</h3>
@@ -51,6 +53,21 @@ footer{text-align:center;font-size:14px}footer img{width:130px;height:auto;borde
 <div id="amo" hidden><label for="amot">Motif (visible par vous seule)</label><input id="amot" placeholder="Déplacement, congés…"></div>
 <button class="go" id="ago">Enregistrer</button><div class="msg" id="amsg" role="status"></div></div></div></section>
 <footer class="card"><strong>SK Beauty Maestro</strong> · Mélanie Crozat<br>36 Rue Bellevue, Résidence Chantoizet, 42120 Perreux<br><a style="color:var(--rose)" href="tel:0750942180">07 50 94 21 80</a><br><img src="qr.jpg" alt="QR code Instagram @skbeautymaestro"></footer>
+<details id="legal" class="card"><summary>Informations légales, conditions d’utilisation et confidentialité</summary>
+<h4>Éditeur du site</h4><p>SK Beauty Maestro, Mélanie Crozat, 36 Rue Bellevue, Résidence Chantoizet, 42120 Perreux. Téléphone : 07 50 94 21 80. SIRET : 932 528 581 00014. Directrice de la publication : Mélanie Crozat.</p>
+<h4>Qualifications</h4><p><b>Diplôme :</b> CAP Esthétique Cosmétique Parfumerie (Lyon, septembre 2024).</p>
+<p><b>Formations et certifications :</b> certification de prothésiste ongulaire, CETERI Centre de Formation, Haguenau (juin 2025) ; perfectionnement, Elyamaje Académie, Marseille (juin 2025) ; formation cils (mars 2026) ; MG Formation, L’Institut de Nini, Lons-le-Saunier (mars 2026).</p>
+<p>Hébergement de la page : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<h4>Conditions d’utilisation</h4><p>Cette page permet de réserver un rendez-vous en ligne parmi les créneaux disponibles. Les informations saisies doivent être exactes. Pour modifier ou annuler un rendez-vous, contactez SK Beauty Maestro par téléphone au 07 50 94 21 80. En cas d’imprévu, SK Beauty Maestro peut être amenée à déplacer ou annuler un rendez-vous et vous en informera.</p>
+<h4>Vos données personnelles</h4>
+<p><b>Responsable du traitement :</b> Mélanie Crozat, SK Beauty Maestro.</p>
+<p><b>Données collectées :</b> nom, prénom, numéro de téléphone, prestation souhaitée, date et heure du rendez-vous.</p>
+<p><b>Finalité :</b> uniquement la gestion de votre rendez-vous et son rappel. Vos données ne sont ni vendues, ni cédées, ni utilisées à des fins commerciales ou publicitaires.</p>
+<p><b>Base légale :</b> l’exécution de mesures précontractuelles prises à votre demande (la réservation d’un rendez-vous). Toutes les informations demandées sont nécessaires : sans elles, le rendez-vous ne peut pas être enregistré.</p>
+<p><b>Durée :</b> elles sont supprimées automatiquement du fichier de rendez-vous au plus tard le lendemain de la date de votre rendez-vous.</p>
+<p><b>Qui y accède :</b> seule Mélanie Crozat. Les données sont enregistrées avec les outils Google (Google Sheets, Google Apps Script et Gmail) utilisés pour la gestion du salon.</p>
+<p><b>Cookies :</b> cette page ne dépose pas de cookie de suivi et n’utilise aucun outil de mesure d’audience. Aucune police d’écriture ni aucun outil tiers n’est chargé par cette page. Seuls les échanges nécessaires à la réservation passent par les services Google cités ci-dessus.</p>
+<p><b>Vos droits :</b> accès, rectification, effacement, limitation et opposition, en contactant SK Beauty Maestro au 07 50 94 21 80. Vous pouvez aussi déposer une réclamation auprès de la CNIL : <a href="https://www.cnil.fr/" target="_blank" rel="noopener">cnil.fr</a>.</p></details>
 </main><script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0"),hm=m=>pad(m/60|0)+" h "+pad(m%60);
 const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -59,7 +76,7 @@ const CAT=[["Ongles",90,[["Pose gel (gainage)",45],["Rallongement popits S/M",45
 ["Semi-permanent",90,[["Semi-permanent mains, 1re pose",25],["Dépose + semi-permanent mains",30],["Semi-permanent renforcé mains",35],["Semi-permanent pieds",28],["Dépose semi-permanent pieds",10]]],
 ["Soins",60,[["Soin complet (1 h 15)",60,75],["Soin détente (45 min)",40,45],["Soin exfoliant (30 min)",30,30],["Soin rééquilibrant (30 min)",30,30],["Soin des mains",20,30]]],
 ["Maquillage",60,[["Maquillage jour",40],["Maquillage soir",60],["Maquillage mariée + 1 essai",120,120],["Maquillage enfant",15,30]]],
-["Cils et sourcils",30,[["Cils",20,120],["Sourcils",20],["Cils + sourcils",35,120],["Reconstruction sourcils",13],["Pose de cils",0,120]]],
+["Cils et sourcils",30,[["Teinture de cils",20],["Teinture de sourcils",20],["Teinture cils + sourcils",35],["Reconstruction sourcils",13],["Pose de cils",0,120]]],
 ["Épilation",30,[["Sourcils",10],["Lèvre",7],["Visage",20],["Aisselles",12],["1/2 jambes",20],["Jambes entières",35,45],["Maillot classique",15],["Maillot échancré",20],["Maillot intégral",30,45],["Torse homme",40,45],["Aisselles homme",15]]]];
 const ITEMS=[];CAT.forEach(([g,d,l])=>{const og=document.createElement("optgroup");og.label=g;l.forEach(([n,p,x])=>{const o=document.createElement("option");o.value=ITEMS.length;ITEMS.push({n,d:Math.max(x||d,90)});o.textContent=n+(p?" · "+p+" €":"");og.appendChild(o)});$("#sv").appendChild(og)});
 const API="https://script.google.com/macros/s/AKfycbxsBO_S-UZqRlGeTGCaJyb8YmI7mmc7KNoaITHUZB5eOIfBMHu7vVCixgYyMSZt9kAd/exec";
@@ -146,6 +163,7 @@ $("#ago").onclick=async()=>{const m=s=>{$("#amsg").textContent=s},tm=v=>{const[a
   else m(r.error==="taken"?"Cette période chevauche un rendez-vous existant : annulez-le d’abord ou changez les horaires.":"L’enregistrement a échoué.")}
  catch(e){m("Connexion impossible.")}};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));$("#book").hidden=b.dataset.t!=="book";$("#admin").hidden=b.dataset.t!=="admin"});
+$("#lg").onclick=()=>{$("#legal").open=true};
 render();load();setInterval(load,60000);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
